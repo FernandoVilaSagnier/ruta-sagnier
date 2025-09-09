@@ -1,13 +1,219 @@
-body {
-  margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
+:root {
+  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+
+  color-scheme: light dark;
+  color: rgba(255, 255, 255, 0.87);
+  background-color: #242424;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+a {
+  font-weight: 500;
+  color: #646cff;
+  text-decoration: inherit;
+}
+a:hover {
+  color: #535bf2;
+}
+
+body {
+  margin: 0;
+  display: flex;
+  place-items: center;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+h1 {
+  font-size: 3.2em;
+  line-height: 1.1;
+}
+
+button {
+  border-radius: 8px;
+  border: 1px solid transparent;
+  padding: 0.6em 1.2em;
+  font-size: 1em;
+  font-weight: 500;
+  font-family: inherit;
+  background-color: #1a1a1a;
+  cursor: pointer;
+  transition: border-color 0.25s;
+}
+button:hover {
+  border-color: #646cff;
+}
+button:focus,
+button:focus-visible {
+  outline: 4px auto -webkit-focus-ring-color;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    color: #213547;
+    background-color: #ffffff;
+  }
+  a:hover {
+    color: #747bff;
+  }
+  button {
+    background-color: #f9f9f9;
+  }
+}
+/* ======== Ruta Sagnier – estilos añadidos (no invasivos) ======== */
+
+/* Contenedor general para aislar estilos nuevos */
+.sagnier {
+  /* Paleta y tokens locales (no afectan a tus variables globales) */
+  --bg:#f7f7f8;
+  --card:#ffffff;
+  --ink:#111827;
+  --muted:#6b7280;
+  --brand:#1e3a8a;
+  --radius:18px;
+  --shadow:0 10px 30px rgba(0,0,0,.08);
+}
+
+/* Si tu body está centrando todo, aseguramos que el contenido ocupe el ancho */
+.sagnier { width: 100%; }
+
+/* Sección de paradas */
+.sagnier .stops-section {
+  max-width: 1120px;
+  margin: 40px auto;
+  padding: 0 20px;
+}
+
+.sagnier .stops-section h2 {
+  margin: 0 0 14px 0;
+  font-weight: 700;
+}
+
+/* Grid de tarjetas responsivo */
+.sagnier .stops-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+/* Tarjeta de parada */
+.sagnier .stop-card {
+  background: var(--card);
+  border: 1px solid #e5e7eb;
+  border-radius: 16px;
+  padding: 16px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  color: inherit; /* respeta tu modo claro/oscuro */
+}
+
+/* Foto de la parada */
+.sagnier .stop-photo {
+  width: 100%;
+  aspect-ratio: 16/10;
+  object-fit: cover;
+  border-radius: 12px;
+  border: 1px solid #e5e7eb;
+}
+
+/* Insignia con el número de parada */
+.sagnier .stop-badge {
+  display: inline-flex;
+  align-items: center;
+  font-size: 12px;
+  color: #fff;
+  background: var(--brand);
+  padding: 4px 10px;
+  border-radius: 999px;
+  width: fit-content;
+}
+
+/* Texto secundario dentro de tarjetas (si lo usas) */
+.sagnier .stop-card p {
+  margin: 0;
+  color: var(--muted);
+}
+
+/* Botones dentro de la tarjeta: heredan tu estilo base,
+   pero añadimos un toque visual en hover */
+.sagnier .stop-card button {
+  margin-top: 4px;
+  background-color: #1a1a1a; /* respeta tu tema por defecto */
+}
+
+.sagnier .stop-card button:hover {
+  border-color: #646cff; /* mismo azul de tus enlaces */
+}
+
+/* Accesibilidad: ocultar audio inline si lo añades */
+.sagnier .sr-only{
+  position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;
+  clip:rect(0,0,0,0);white-space:nowrap;border:0;
+}
+
+/* Ajustes light mode para que las tarjetas no “canteen” */
+@media (prefers-color-scheme: light) {
+  .sagnier .stop-card { background: #ffffff; }
+  .sagnier .stop-card p { color: #4b5563; }
+}
+/* ===== Biografía: foto centrada arriba + texto justificado ===== */
+.bio-section {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 60px 20px;
+}
+
+.bio-section h2 {
+  text-align: center;
+  font-size: 2.6rem;
+  margin-bottom: 24px;
+}
+
+/* Foto presidiendo, centrada */
+.bio-photo--center {
+  display: block;
+  margin: 0 auto 22px auto;
+  width: 100%;
+  max-width: 420px;   /* ajusta a tu gusto (320–480) */
+  height: auto;
+  border-radius: 12px;
+}
+
+/* Cuerpo de texto “rico” */
+.bio-rich {
+  font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  color: #273444;
+  font-size: 1.06rem;
+  line-height: 1.9;
+  letter-spacing: 0.1px;
+  max-width: 74ch;     /* ancho de lectura cómodo */
+  margin: 0 auto;      /* centrado bajo la foto */
+}
+
+.bio-rich--justified { 
+  text-align: justify;
+  hyphens: auto;       /* cortes de palabra elegantes donde el navegador soporte */
+}
+
+.bio-rich p { margin: 0 0 16px 0; }
+.bio-rich .lead { font-size: 1.12rem; line-height: 2; }
+.bio-rich strong { font-weight: 700; }
+
+/* Subrayado discreto para nombres/instituciones */
+.bio-rich .u {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Afinado en pantallas grandes */
+@media (min-width: 900px) {
+  .bio-rich { font-size: 1.1rem; }
 }
